@@ -4,38 +4,39 @@
 ```mermaid
 graph TD
   subgraph User
-    A1[Frontend Web (Next.js)]
-    A2[Integracions: Slack/Teams Widget]
+    A1[Frontend Web]
+    A2[Slack Teams Widget]
   end
 
   subgraph Backend
-    B1[FastAPI Backend]
-    B2[Auth Service (JWT)]
+    B1[API Gateway]
+    B2[Auth Service]
     B3[Document Uploader]
-    B4[Embeddings Service (OpenAI / HuggingFace)]
-    B5[Vector Search (Chroma / FAISS)]
-    B6[Chat Service - LLM Response]
+    B4[Embeddings Service]
+    B5[Vector Search]
+    B6[Chat Service]
   end
 
-  subgraph Infraestructura
-    C1[Docker Containers]
-    C2[Terraform - AWS ECS/EKS]
-    C3[CI/CD - GitHub Actions]
+  subgraph Infra
+    C1[Docker]
+    C2[Kubernetes]
+    C3[Terraform]
+    C4[CI/CD]
   end
 
-  subgraph Data Layer
-    D1[PostgreSQL - Usuaris, Sessions]
-    D2[S3 / Bucket - Fitxers PDFs]
-    D3[Vector DB - Embeddings]
+  subgraph Data
+    D1[PostgreSQL]
+    D2[S3 Storage]
+    D3[Vector DB]
   end
 
   subgraph Monitoring
     E1[Grafana]
-    E2[CloudWatch / Logs]
+    E2[CloudWatch Logs]
   end
 
-  A1 -->|Ask| B6
-  A2 -->|Ask| B6
+  A1 --> B6
+  A2 --> B6
   B6 --> B5
   B5 --> D3
   B4 --> D3
@@ -45,8 +46,10 @@ graph TD
   B1 --> B4
   B1 --> B5
   B1 --> D1
-  C3 --> C2
   C2 --> B1
+  C2 --> B3
+  C2 --> B5
+  C4 --> C2
   E1 --> B1
   E2 --> B1
 ```
