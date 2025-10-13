@@ -1,5 +1,26 @@
 # HelpDesk AI – Chatbot intel·ligent per empreses
 
+## 🧩 Descripció
+HelpDesk AI és un chatbot intel·ligent que permet a les empreses crear un sistema de consultes intern basat en la seva documentació (manuals, FAQs, polítiques internes).  
+El xatbot respon preguntes contextualitzades i millora la productivitat del personal proporcionant respostes precises i útils.
+
+## 🧰 Stack tècnic
+- Backend: FastAPI  
+- Frontend: React / Next.js  
+- IA: OpenAI API, Hugging Face (embeddings, LLM)  
+- Vector DB: Chroma o FAISS per cercar embeddings  
+- Infraestructura: Docker, Terraform, AWS ECS/EKS  
+- CI/CD: GitHub Actions  
+- Storage: S3 per fitxers i documentació  
+- Monitoratge: Grafana + CloudWatch
+
+## 🚀 Funcionalitats principals
+- Pujar documents PDF/TXT i generar embeddings semàntics  
+- Xatbot que respon segons el contingut de la documentació  
+- Multiusuari i multiempresa (cada client té la seva base de coneixement)  
+- Integració amb Slack, Teams o Web Widget  
+- Monitoratge de logs i mètriques d’ús
+
 ## 🏗️ Arquitectura tècnica
 ```mermaid
 graph TD
@@ -53,27 +74,6 @@ graph TD
   E1 --> B1
   E2 --> B1
 ```
-
-## 🧩 Descripció
-HelpDesk AI és un chatbot intel·ligent que permet a les empreses crear un sistema de consultes intern basat en la seva documentació (manuals, FAQs, polítiques internes).  
-El xatbot respon preguntes contextualitzades i millora la productivitat del personal proporcionant respostes precises i útils.
-
-## 🧰 Stack tècnic
-- Backend: FastAPI  
-- Frontend: React / Next.js  
-- IA: OpenAI API, Hugging Face (embeddings, LLM)  
-- Vector DB: Chroma o FAISS per cercar embeddings  
-- Infraestructura: Docker, Terraform, AWS ECS/EKS  
-- CI/CD: GitHub Actions  
-- Storage: S3 per fitxers i documentació  
-- Monitoratge: Grafana + CloudWatch
-
-## 🚀 Funcionalitats principals
-- Pujar documents PDF/TXT i generar embeddings semàntics  
-- Xatbot que respon segons el contingut de la documentació  
-- Multiusuari i multiempresa (cada client té la seva base de coneixement)  
-- Integració amb Slack, Teams o Web Widget  
-- Monitoratge de logs i mètriques d’ús
 
 ## 📂 Estructura del projecte (exemple)
 
